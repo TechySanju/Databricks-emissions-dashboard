@@ -1,0 +1,8 @@
+select county_state_name,
+       population,
+       CAST(
+        replace(`GHG emissions mtons CO2e`, ',', '') 
+        AS DOUBLE) as Total_Emissions
+from emissions_data_2023
+order by Total_Emissions desc
+limit 10

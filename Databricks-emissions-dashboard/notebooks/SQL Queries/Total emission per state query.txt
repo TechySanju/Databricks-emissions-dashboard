@@ -1,0 +1,9 @@
+select state_abbr,
+      sum(CAST(
+        replace(`GHG emissions mtons CO2e`, ',', '') 
+        AS DOUBLE
+        )) AS Total_Emissions
+from emissions_data_2023
+group by state_abbr
+order by Total_Emissions desc
+limit 10

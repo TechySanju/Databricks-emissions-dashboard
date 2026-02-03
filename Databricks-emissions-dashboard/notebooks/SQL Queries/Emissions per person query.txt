@@ -1,0 +1,13 @@
+select county_state_name,
+       population,
+       CAST(
+        replace(`GHG emissions mtons CO2e`, ',', '') 
+        AS DOUBLE
+        ) / nullif(
+          CAST(
+            replace(population, ',', '') 
+            AS DOUBLE
+            ), 0
+         ) AS Emissions_per_person
+from emissions_data_2023
+order by emissions_per_person desc
